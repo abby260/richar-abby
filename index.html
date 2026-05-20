@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沈怡菁 Abby｜理查會計師事務所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-50:  #f0f7fb;
+      --blue-100: #daedf7;
+      --blue-200: #b8d9ec;
+      --blue-400: #6fb0d0;
+      --blue-600: #3a8ab5;
+      --blue-700: #2a6f94;
+      --gray-50:  #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-300: #ced4da;
+      --gray-500: #868e96;
+      --gray-700: #495057;
+      --gray-900: #212529;
+      --white:    #ffffff;
+      --line-green: #06C755;
+      --shadow-sm: 0 1px 4px rgba(58,138,181,.08);
+      --shadow-md: 0 4px 18px rgba(58,138,181,.12);
+      --radius:   16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background:
+        linear-gradient(160deg, rgba(240,247,251,.82) 0%, rgba(218,237,247,.78) 50%, rgba(184,217,236,.72) 100%),
+        url('S__195158042.jpg') center/cover no-repeat;
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(111,176,208,.12);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(184,217,236,.14);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--blue-200);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+      border: 4px solid var(--white);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .badge {
+      position: absolute;
+      bottom: 2px; right: 2px;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hero-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue-700);
+      letter-spacing: .04em;
+    }
+    .hero-en {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--blue-600);
+      letter-spacing: .12em;
+      margin-top: 2px;
+    }
+    .hero-firm {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--gray-700);
+      letter-spacing: .06em;
+    }
+    .hero-tagline {
+      margin-top: 18px;
+      font-size: 15px;
+      color: var(--gray-700);
+      max-width: 320px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s, filter .15s;
+      min-width: 220px;
+      letter-spacing: .04em;
+    }
+    .btn:active { transform: scale(.97); }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(58,138,181,.30);
+    }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 6px 20px rgba(58,138,181,.38); }
+
+    .btn-line {
+      background: var(--line-green);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(6,199,85,.28);
+    }
+    .btn-line:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--blue-600);
+      border: 1.5px solid var(--blue-400);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-outline:hover { background: var(--blue-50); }
+
+    .btn-sm {
+      padding: 10px 22px;
+      font-size: 13.5px;
+      min-width: auto;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 48px 20px; }
+    .section-inner { max-width: 680px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .divider {
+      width: 36px; height: 3px;
+      background: var(--blue-400);
+      border-radius: 4px;
+      margin: 10px 0 22px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-card {
+      background: var(--blue-50);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border-left: 4px solid var(--blue-400);
+    }
+    .about-card p {
+      color: var(--gray-700);
+      font-size: 14.5px;
+      line-height: 1.9;
+    }
+    .stats {
+      display: flex;
+      gap: 0;
+      margin-top: 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--blue-100);
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      background: var(--white);
+      border-right: 1px solid var(--blue-100);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--blue-600);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--gray-50); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--blue-100);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .service-top { display: flex; align-items: center; gap: 14px; }
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--blue-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .service-info { flex: 1; }
+    .service-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    .service-sub {
+      font-size: 12.5px;
+      color: var(--blue-600);
+      margin-top: 2px;
+    }
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .price-hint {
+      font-size: 12.5px;
+      color: var(--gray-500);
+    }
+    .price-hint strong {
+      font-size: 15px;
+      color: var(--blue-600);
+      font-weight: 700;
+    }
+
+    /* ── WHY ME ── */
+    .whyme { background: var(--white); }
+    .point-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .point-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--blue-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .point-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+    .point-text span {
+      font-size: 13.5px;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    /* ── FLOW ── */
+    .flow { background: var(--blue-50); }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      position: relative;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step-line {
+      position: absolute;
+      left: 19px; top: 40px;
+      width: 2px;
+      height: calc(100% - 24px);
+      background: var(--blue-200);
+    }
+    .step:last-child .step-line { display: none; }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .step-body strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      padding-top: 8px;
+    }
+    .step-body span {
+      font-size: 13.5px;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--gray-50); }
+    .gallery-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+    }
+    .gallery-scroll::-webkit-scrollbar { height: 4px; }
+    .gallery-scroll::-webkit-scrollbar-track { background: var(--blue-100); border-radius: 4px; }
+    .gallery-scroll::-webkit-scrollbar-thumb { background: var(--blue-400); border-radius: 4px; }
+    .gallery-item {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--blue-100);
+      background: var(--white);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+    .gallery-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+    @media (min-width: 600px) {
+      .gallery-scroll { overflow-x: visible; flex-wrap: wrap; }
+      .gallery-item { flex: 0 0 calc(33.33% - 12px); }
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonials { background: var(--white); }
+    .testi-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .testi-card {
+      background: var(--blue-50);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      position: relative;
+    }
+    .quote-mark {
+      font-size: 36px;
+      color: var(--blue-200);
+      line-height: 1;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 12px; left: 16px;
+    }
+    .testi-text {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.8;
+      padding-top: 18px;
+    }
+    .testi-author {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* ── CTA BOTTOM ── */
+    .cta-bottom {
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 100%);
+      padding: 52px 24px;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-bottom h2 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .cta-bottom p {
+      font-size: 14px;
+      opacity: .85;
+      margin-bottom: 28px;
+      line-height: 1.8;
+    }
+    .cta-bottom .btn-line {
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    }
+    .cta-note {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: .65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-900);
+      color: var(--gray-300);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 12.5px;
+      line-height: 2;
+    }
+    footer a { color: var(--blue-200); text-decoration: none; }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 600px) {
+      .hero { padding: 72px 40px 64px; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .hero-cta { flex-direction: row; justify-content: center; }
+      .stats { max-width: 420px; }
+      .testi-grid { flex-direction: row; }
+      .testi-card { flex: 1; }
+    }
+
+    /* ── NAV ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--blue-100);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-700);
+      letter-spacing: .04em;
+    }
+    .topbar-btn {
+      font-size: 13px;
+      padding: 8px 18px;
+      min-width: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topbar">
+  <span class="topbar-brand">Abby 沈怡菁｜理查事務所</span>
+  <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-line topbar-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.105.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    預約諮詢
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <img src="S__195158025.jpg" alt="沈怡菁 Abby" style="width:100%;height:100%;object-fit:cover;object-position:top center;" />
+    </div>
+    <span class="badge">10 年經驗</span>
+  </div>
+  <h1 class="hero-name">沈怡菁 Abby</h1>
+  <p class="hero-en">Financial &amp; Tax Consultant</p>
+  <p class="hero-firm">理查會計師事務所</p>
+  <p class="hero-tagline">
+    讓財務、稅務不再是你的煩惱。<br />
+    從記帳到報稅，從設立到合規，<br />
+    陪你把每一分錢都花在刀口上。
+  </p>
+  <div class="hero-cta">
+    <a href="#services" class="btn btn-primary">查看服務項目</a>
+    <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-line">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.105.495.254l2.462 3.33V8.108c0-.345.282-.63.630-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINE 免費諮詢
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about">
+  <div class="section-inner">
+    <span class="section-label">About</span>
+    <h2 class="section-title">關於我</h2>
+    <div class="divider"></div>
+    <div class="about-card">
+      <p>
+        財會稅務資訊顧問，擁有超過 <strong>10 年實務經驗</strong>，
+        服務對象涵蓋新創公司、中小企業到非營利組織。
+        熟悉各產業財務流程，能以清楚易懂的方式協助您釐清財務狀況、
+        合法節稅、讓公司在對的軌道上穩健成長。
+        <br /><br />
+        現任職於 <strong>理查會計師事務所</strong>，歡迎電話或 LINE 直接詢問。
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">10<span style="font-size:15px">＋</span></div>
+        <div class="stat-label">年資</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">200<span style="font-size:15px">＋</span></div>
+        <div class="stat-label">服務客戶</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">主要服務</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <span class="section-label">Services</span>
+    <h2 class="section-title">主要服務項目</h2>
+    <div class="divider"></div>
+    <div class="service-grid">
+
+      <!-- 記帳 -->
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">📒</div>
+          <div class="service-info">
+            <div class="service-name">記帳服務</div>
+            <div class="service-sub">Bookkeeping</div>
+          </div>
+        </div>
+        <p class="service-desc">
+          每月定期整理帳目、編製財務報表，讓老闆隨時掌握公司資金流向，
+          不再為年底對帳焦頭爛額。
+        </p>
+        <div class="service-footer">
+          <span class="price-hint">月費方案 <strong>歡迎詢價</strong></span>
+          <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-outline btn-sm">詢問報價</a>
+        </div>
+      </div>
+
+      <!-- 報稅 -->
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">🧮</div>
+          <div class="service-info">
+            <div class="service-name">報稅服務</div>
+            <div class="service-sub">Tax Filing</div>
+          </div>
+        </div>
+        <p class="service-desc">
+          營所稅、營業稅、個人綜合所得稅，全程代辦。合法節稅規劃，
+          讓您少繳冤枉稅、不踩地雷。
+        </p>
+        <div class="service-footer">
+          <span class="price-hint">按申報類型 <strong>歡迎詢價</strong></span>
+          <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-outline btn-sm">詢問報價</a>
+        </div>
+      </div>
+
+      <!-- 公司設立 -->
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">🏢</div>
+          <div class="service-info">
+            <div class="service-name">公司設立</div>
+            <div class="service-sub">Company Setup</div>
+          </div>
+        </div>
+        <p class="service-desc">
+          有限公司、股份有限公司、行號，從資本額規劃、名稱審核到完成登記，
+          一條龍處理，省時省力。
+        </p>
+        <div class="service-footer">
+          <span class="price-hint">一次性費用 <strong>歡迎詢價</strong></span>
+          <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-outline btn-sm">詢問報價</a>
+        </div>
+      </div>
+
+      <!-- 非營利 -->
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">🤝</div>
+          <div class="service-info">
+            <div class="service-name">非營利組織設立</div>
+            <div class="service-sub">NPO / Association Setup</div>
+          </div>
+        </div>
+        <p class="service-desc">
+          協會、基金會、機關團體設立全程諮詢與代辦，協助您在符合法規的前提下
+          開展公益事業。
+        </p>
+        <div class="service-footer">
+          <span class="price-hint">依需求評估 <strong>歡迎詢價</strong></span>
+          <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-outline btn-sm">詢問報價</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="section whyme">
+  <div class="section-inner">
+    <span class="section-label">Why Abby</span>
+    <h2 class="section-title">為什麼選我</h2>
+    <div class="divider"></div>
+    <div class="point-list">
+      <div class="point">
+        <div class="point-icon">💬</div>
+        <div class="point-text">
+          <strong>說人話，不說術語</strong>
+          <span>財務報表看不懂？我會用老闆聽得懂的方式解釋，不讓你霧裡看花。</span>
+        </div>
+      </div>
+      <div class="point">
+        <div class="point-icon">⚡</div>
+        <div class="point-text">
+          <strong>回應快、不消失</strong>
+          <span>LINE 一傳，當天回覆。申報期前不失聯，讓你不焦慮。</span>
+        </div>
+      </div>
+      <div class="point">
+        <div class="point-icon">🔍</div>
+        <div class="point-text">
+          <strong>主動發現問題</strong>
+          <span>不只記帳，還幫你揪出財務漏洞、提醒申報時程，讓你少踩坑。</span>
+        </div>
+      </div>
+      <div class="point">
+        <div class="point-icon">🛡️</div>
+        <div class="point-text">
+          <strong>合法節稅，安心放心</strong>
+          <span>10 年經驗累積，熟悉各行業節稅眉角，每一筆都合規。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section flow">
+  <div class="section-inner">
+    <span class="section-label">How it works</span>
+    <h2 class="section-title">合作流程</h2>
+    <div class="divider"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <strong>LINE 初步諮詢（免費）</strong>
+          <span>說明您的需求，我評估是否適合、預估費用。</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <strong>確認方案與報價</strong>
+          <span>依照規模與服務內容提供書面報價，無隱藏費用。</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <strong>簽約、交接資料</strong>
+          <span>簽訂委任合約，協助您整理並移轉所需文件。</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <strong>開始服務，定期回報</strong>
+          <span>每月定期提供財務摘要，申報前主動聯絡提醒。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery">
+  <div class="section-inner">
+    <span class="section-label">Activities</span>
+    <h2 class="section-title">活動紀錄</h2>
+    <div class="divider"></div>
+    <div class="gallery-scroll">
+      <div class="gallery-item">
+        <img src="S__195158027_0.jpg" alt="管顧公司人才所需能力" />
+        <div class="gallery-caption">管顧公司人才所需能力分享</div>
+      </div>
+      <div class="gallery-item">
+        <img src="S__195158028_0.jpg" alt="5大人資顧問工作內容" />
+        <div class="gallery-caption">人資顧問五大工作內容</div>
+      </div>
+      <div class="gallery-item">
+        <img src="S__195158029.jpg" alt="聘請顧問公司的6大好處" />
+        <div class="gallery-caption">聘請顧問公司的六大好處</div>
+      </div>
+    </div>
+    <p class="gallery-hint">← 左右滑動查看更多 →</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="section-inner">
+    <span class="section-label">Voices</span>
+    <h2 class="section-title">客戶這樣說</h2>
+    <div class="divider"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-text">
+          以前每到報稅季就超焦慮，找 Abby 之後整個放心了。
+          她會主動提醒時程，而且解釋超清楚。
+        </p>
+        <div class="testi-author">── 餐飲業 林老闆</div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-text">
+          公司設立過程完全沒有我們擔心的，
+          Abby 把所有流程都處理好了，我只要簽名就好。
+        </p>
+        <div class="testi-author">── 電商新創 陳創辦人</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-bottom">
+  <h2>有問題，先 LINE 問問看</h2>
+  <p>
+    不用擔心問了才知道要收費。<br />
+    初步諮詢完全免費，我來幫你判斷怎麼做最划算。
+  </p>
+  <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="btn btn-line">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.105.495.254l2.462 3.33V8.108c0-.345.282-.63.630-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    立即加 LINE 諮詢
+  </a>
+  <p class="cta-note">週一至週五 09:00–18:00 回覆</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong style="color:#fff">理查會計師事務所</strong></p>
+  <p>沈怡菁 Abby｜財會稅務資訊顧問</p>
+  <p>Email：<a href="mailto:abby@richarrichlife.com">abby@richarrichlife.com</a></p>
+  <p style="margin-top:12px;opacity:.5;font-size:11px">© 2025 理查會計師事務所 版權所有</p>
+</footer>
+
+</body>
+</html>
